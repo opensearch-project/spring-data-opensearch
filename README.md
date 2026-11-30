@@ -90,6 +90,7 @@ The Spring Data OpenSearch follows the release model of the Spring Data Elastics
 
 | Spring Data Release Train | Spring Data OpenSearch | Spring Data Elasticsearch | OpenSearch Server | OpenSearch Client   | Spring Framework | Spring Boot     | JDK    |
 |---------------------------|------------------------|----------------------------|-------------------|---------------------|------------------|----------------|-----------------------|
+| 2026.1                    | 3.2.x                  | 6.2.x                      | 2.x / 3.x         | 3.0.x and above     | 7.1.x            | 4.2.x          | 21+                   |
 | 2026.0                    | 3.1.x                  | 6.1.x                      | 2.x / 3.x         | 3.0.x and above     | 7.0.x            | 4.1.x          | 21+                   |
 | 2025.1                    | 3.0.x                  | 6.0.x                      | 2.x / 3.x         | 3.0.x and above     | 7.0.x            | 4.0.x          | 21+                   |
 | 2025.0                    | 2.0.x                  | 5.5.x                      | 2.x / 3.x         | 3.0.x and above     | 6.2.x            | 3.5.x          | 21+                   |
@@ -115,7 +116,7 @@ By default, the `RestHighLevelCLient` is configured as the means to communicate 
 <dependency>
 	<groupId>org.opensearch.client</groupId>
 	<artifactId>spring-data-opensearch</artifactId>
-	<version>3.1.5</version>
+	<version>3.2.0</version>
 </dependency>
 ```
 
@@ -125,7 +126,7 @@ To use Spring Boot 3.x auto configuration support:
 <dependency>
 	<groupId>org.opensearch.client</groupId>
 	<artifactId>spring-data-opensearch-starter</artifactId>
-	<version>3.1.5</version>
+	<version>3.2.0</version>
 </dependency>
 ```
 
@@ -135,7 +136,7 @@ To use Spring Boot 3.x auto configuration support for testing:
 <dependency>
 	<groupId>org.opensearch.client</groupId>
 	<artifactId>spring-data-opensearch-test-autoconfigure</artifactId>
-	<version>3.1.5</version>
+	<version>3.2.0</version>
 	<scope>test</scope>
 </dependency>
 ```
@@ -148,7 +149,7 @@ To switch over to `OpenSearchClient`, the `opensearch-rest-high-level-client` de
 <dependency>
 	<groupId>org.opensearch.client</groupId>
 	<artifactId>spring-data-opensearch</artifactId>
-	<version>3.1.5</version>
+	<version>3.2.0</version>
 	<exclusions>
 		<exclusion>
 			<groupId>org.opensearch.client</groupId>
@@ -160,7 +161,7 @@ To switch over to `OpenSearchClient`, the `opensearch-rest-high-level-client` de
 <dependency>
 	<groupId>org.opensearch.client</groupId>
 	<artifactId>opensearch-java</artifactId>
-	<version>3.1.5</version>
+	<version>3.2.0</version>
 </dependency>
 ```
 
@@ -170,7 +171,7 @@ To use Spring Boot 3.x auto configuration support:
 <dependency>
 	<groupId>org.opensearch.client</groupId>
 	<artifactId>spring-data-opensearch-starter</artifactId>
-	<version>3.1.5</version>
+	<version>3.2.0</version>
 	<exclusions>
 		<exclusion>
 			<groupId>org.opensearch.client</groupId>
@@ -182,7 +183,7 @@ To use Spring Boot 3.x auto configuration support:
 <dependency>
 	<groupId>org.opensearch.client</groupId>
 	<artifactId>opensearch-java</artifactId>
-	<version>3.1.5</version>
+	<version>3.2.0</version>
 </dependency>
 ```
 
@@ -192,7 +193,7 @@ To use Spring Boot 3.x auto configuration support for testing:
 <dependency>
 	<groupId>org.opensearch.client</groupId>
 	<artifactId>spring-data-opensearch-test-autoconfigure</artifactId>
-	<version>3.1.5</version>
+	<version>3.2.0</version>
 	<scope>test</scope>
 	<exclusions>
 		<exclusion>
@@ -205,7 +206,7 @@ To use Spring Boot 3.x auto configuration support for testing:
 <dependency>
 	<groupId>org.opensearch.client</groupId>
 	<artifactId>opensearch-java</artifactId>
-	<version>3.1.5</version>
+	<version>3.2.0</version>
 </dependency>
 ```
 
@@ -489,7 +490,7 @@ See https://docs.spring.io/spring-boot/reference/testing/testcontainers.html#tes
 ```java
 @Container
 @ServiceConnection
-static final OpenSearchContainer<?> container = new OpenSearchContainer<>("opensearchproject/opensearch:3.1.5");
+static final OpenSearchContainer<?> container = new OpenSearchContainer<>("opensearchproject/opensearch:3.2.0");
 ```
 
 So, the client will take values from the `OpenSearchContainer` configuration.
@@ -508,7 +509,7 @@ Add the Apache Maven dependency:
 <dependency>
   <groupId>org.opensearch.client</groupId>
   <artifactId>spring-data-opensearch</artifactId>
-  <version>3.1.5</version>
+  <version>3.2.0</version>
 </dependency>
 ```
 
