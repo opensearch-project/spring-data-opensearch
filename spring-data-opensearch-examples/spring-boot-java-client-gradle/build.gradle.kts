@@ -8,7 +8,7 @@ plugins {
   alias(pluginLibs.plugins.spotless)
   alias(pluginLibs.plugins.editorconfig)
   id("java-conventions")
-  id("org.graalvm.buildtools.native") version "1.1.19"
+  id("org.graalvm.buildtools.native") version "1.1.20"
 }
 
 buildscript {
