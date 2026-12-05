@@ -97,6 +97,7 @@ public class RestClientsTest {
             AtomicInteger supplierCount = new AtomicInteger(1);
             AtomicInteger httpClientConfigurerCount = new AtomicInteger(0);
             AtomicInteger restClientConfigurerCount = new AtomicInteger(0);
+            AtomicInteger connectionManagerConfigurerCount = new AtomicInteger(0);
 
             var configurationBuilder = ClientConfiguration
                     .builder()
@@ -110,7 +111,12 @@ public class RestClientsTest {
                         httpHeaders.add("supplied", "val0");
                         httpHeaders.add("supplied", "val" + supplierCount.getAndIncrement());
                         return httpHeaders;
-                    });
+                    }) //
+                    .withClientConfigurer(
+                            OpenSearchClients.OpenSearchConnectionManagerConfigurationCallback.from(connectionManagerBuilder -> {
+                                connectionManagerConfigurerCount.incrementAndGet();
+                                return connectionManagerBuilder;
+                            }));
 
             if (clientUnderTestFactory instanceof OSCUnderTestFactory) {
                 configurationBuilder.withClientConfigurer(
@@ -156,6 +162,7 @@ public class RestClientsTest {
             }
 
             assertThat(httpClientConfigurerCount).hasValue(1);
+            assertThat(connectionManagerConfigurerCount).hasValue(1);
             assertThat(restClientConfigurerCount).hasValue(clientUnderTestFactory.getExpectedRestClientConfigCalls());
         });
     }

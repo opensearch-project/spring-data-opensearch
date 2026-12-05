@@ -33,7 +33,6 @@ import javax.net.ssl.SSLContext;
 import javax.net.ssl.X509TrustManager;
 import org.apache.hc.client5.http.config.RequestConfig;
 import org.apache.hc.client5.http.impl.async.HttpAsyncClientBuilder;
-import org.apache.hc.client5.http.impl.nio.PoolingAsyncClientConnectionManager;
 import org.apache.hc.client5.http.impl.nio.PoolingAsyncClientConnectionManagerBuilder;
 import org.apache.hc.client5.http.ssl.ClientTlsStrategyBuilder;
 import org.apache.hc.core5.http.ContentType;
@@ -235,6 +234,20 @@ public final class OpenSearchClients {
                 }
             }).ifPresent(clientBuilder::setProxy);
 
+            PoolingAsyncClientConnectionManagerBuilder connectionManagerBuilder = PoolingAsyncClientConnectionManagerBuilder.create()
+                .setMaxConnPerRoute(RestClientBuilder.DEFAULT_MAX_CONN_PER_ROUTE)
+                .setMaxConnTotal(RestClientBuilder.DEFAULT_MAX_CONN_TOTAL)
+                .setTlsStrategy(tlsStrategy.build());
+
+            for (ClientConfiguration.ClientConfigurationCallback<?> clientConfigurer : clientConfiguration
+                    .getClientConfigurers()) {
+                if (clientConfigurer instanceof OpenSearchConnectionManagerConfigurationCallback connectionManagerConfigurationCallback) {
+                    connectionManagerBuilder = connectionManagerConfigurationCallback.configure(connectionManagerBuilder);
+                }
+            }
+
+            clientBuilder.setConnectionManager(connectionManagerBuilder.build());
+
             for (ClientConfiguration.ClientConfigurationCallback<?> clientConfigurer : clientConfiguration
                     .getClientConfigurers()) {
                 if (clientConfigurer instanceof OpenSearchHttpClientConfigurationCallback restClientConfigurationCallback) {
@@ -242,11 +255,7 @@ public final class OpenSearchClients {
                 }
             }
 
-            final PoolingAsyncClientConnectionManager connectionManager = PoolingAsyncClientConnectionManagerBuilder.create()
-                .setTlsStrategy(tlsStrategy.build())
-                .build();
-
-            return clientBuilder.setConnectionManager(connectionManager);
+            return clientBuilder;
         });
 
         for (ClientConfiguration.ClientConfigurationCallback<?> clientConfigurationCallback : clientConfiguration
@@ -435,6 +444,24 @@ public final class OpenSearchClients {
             Assert.notNull(httpClientBuilderCallback, "httpClientBuilderCallback must not be null");
 
             return httpClientBuilderCallback::apply;
+        }
+    }
+
+    /**
+     * {@link org.springframework.data.elasticsearch.client.ClientConfiguration.ClientConfigurationCallback} to configure
+     * the OpenSearch RestClient's connection manager with a {@link PoolingAsyncClientConnectionManagerBuilder}
+     *
+     * @since 3.2.1
+     */
+    public interface OpenSearchConnectionManagerConfigurationCallback
+            extends ClientConfiguration.ClientConfigurationCallback<PoolingAsyncClientConnectionManagerBuilder> {
+
+        static OpenSearchConnectionManagerConfigurationCallback from(
+                Function<PoolingAsyncClientConnectionManagerBuilder, PoolingAsyncClientConnectionManagerBuilder> connectionManagerBuilderCallback) {
+
+            Assert.notNull(connectionManagerBuilderCallback, "connectionManagerBuilderCallback must not be null");
+
+            return connectionManagerBuilderCallback::apply;
         }
     }
 
