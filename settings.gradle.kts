@@ -15,10 +15,10 @@ dependencyResolutionManagement {
     }
 
     create("springLibs") {
-      version("spring", "7.0.11")
-      version("spring-boot", "4.1.3")
-      library("data-commons", "org.springframework.data:spring-data-commons:4.1.3")
-      library("data-elasticsearch", "org.springframework.data:spring-data-elasticsearch:6.1.3")
+      version("spring", "7.0.12")
+      version("spring-boot", "4.1.4")
+      library("data-commons", "org.springframework.data:spring-data-commons:4.1.4")
+      library("data-elasticsearch", "org.springframework.data:spring-data-elasticsearch:6.1.4")
       library("web", "org.springframework", "spring-web").versionRef("spring")
       library("webflux", "org.springframework", "spring-webflux").versionRef("spring")
       library("context", "org.springframework", "spring-context").versionRef("spring")
@@ -35,12 +35,12 @@ dependencyResolutionManagement {
       library("boot-test-autoconfigure", "org.springframework.boot", "spring-boot-test-autoconfigure").versionRef("spring-boot")
       library("boot-test-cache", "org.springframework.boot", "spring-boot-cache-test").versionRef("spring-boot")
       library("boot-testcontainers", "org.springframework.boot", "spring-boot-testcontainers").versionRef("spring-boot")
-      library("projectreactor", "io.projectreactor:reactor-test:3.8.9")
+      library("projectreactor", "io.projectreactor:reactor-test:3.8.10")
       plugin("spring-boot", "org.springframework.boot").versionRef("spring-boot")
     }
     
     create("opensearchLibs") {
-      version("opensearch", "3.10.0")
+      version("opensearch", "3.10.1")
       library("java-client", "org.opensearch.client:opensearch-java:3.11.0")
       library("client", "org.opensearch.client", "opensearch-rest-client").versionRef("opensearch")
       library("high-level-client", "org.opensearch.client", "opensearch-rest-high-level-client").versionRef("opensearch")
