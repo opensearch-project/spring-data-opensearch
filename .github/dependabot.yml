@@ -4,6 +4,10 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+  - package-ecosystem: "gradle"
+    directory: "buildSrc/src/main/kotlin"
+    schedule:
+      interval: "weekly"
   - directory: /
     package-ecosystem: github-actions
     open-pull-requests-limit: 3
